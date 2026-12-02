@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <radialGradient id="backdrop" cx="50%" cy="43%" r="74%"><stop stop-color="#393329"/><stop offset=".58" stop-color="#22211f"/><stop offset="1" stop-color="#111212"/></radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop stop-color="#d7a24f" stop-opacity=".2"/><stop offset="1" stop-color="#d7a24f" stop-opacity="0"/></radialGradient>
+    <linearGradient id="plastic" x1="20%" y1="8%" x2="83%" y2="100%"><stop stop-color="#d7a24f"/><stop offset=".48" stop-color="#a46c2e"/><stop offset="1" stop-color="#232222"/></linearGradient>
+    <filter id="shadow" x="170" y="420" width="460" height="130" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="20"/></filter>
+  </defs>
+  <path fill="url(#backdrop)" d="M0 0h800v600H0z"/>
+  <ellipse cx="415" cy="270" rx="270" ry="230" fill="url(#glow)"/>
+  <path d="M0 466q400-28 800 0v134H0z" fill="#101111" fill-opacity=".52"/>
+  <ellipse cx="400" cy="482" rx="196" ry="32" fill="#050505" fill-opacity=".7" filter="url(#shadow)"/>
+  <path d="M72 466h656" stroke="#d7a24f" stroke-opacity=".18" stroke-width="2"/>
+  <g stroke-linecap="round" stroke-linejoin="round">      <path d="m340 170 60 100-56 52-59-116zm120 0-60 100 56 52 59-116z" fill="url(#plastic)" stroke="#ffe7a7" stroke-opacity=".48" stroke-width="4"/>
+      <circle cx="400" cy="365" r="112" fill="url(#plastic)" stroke="#f8dfa0" stroke-width="8"/>
+      <circle cx="400" cy="365" r="82" fill="none" stroke="#fff0bd" stroke-opacity=".62" stroke-width="5"/>
+      <path d="m400 300 18 42 46 4-35 30 11 45-40-24-40 24 11-45-35-30 46-4z" fill="#f5dc8e"/></g>
+  <circle cx="400" cy="500" r="2" fill="#fff0bd" fill-opacity=".3"/>
+</svg>

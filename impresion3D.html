@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F0F0F">
+  <title>Piezas impresas en 3D | Tecnoteca San Justo</title>
+  <meta name="description" content="Conocé ideas de piezas impresas en 3D y consultá por modelos disponibles o pedidos en Tecnoteca San Justo.">
+  <meta property="og:title" content="Piezas impresas en 3D | Tecnoteca San Justo">
+  <meta property="og:description" content="Conocé las piezas impresas en 3D de Tecnoteca y consultá por disponibilidad o pedidos personalizados.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="img/logo-tecnoteca.png">
+  <link rel="icon" href="img/logo-tecnoteca.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #0F0F0F;
+      --surface: #181818;
+      --surface-raised: #202020;
+      --gold: #EAB308;
+      --white: #fff;
+      --muted: rgba(255,255,255,.66);
+      --ease: cubic-bezier(.23, 1, .32, 1);
+      /* Tipografía de los títulos. Para probar otra: cambiá esta línea y el enlace de Google Fonts del <head> */
+      --font-display: "Bricolage Grotesque", "Bricolage Grotesque", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { scrollbar-width: none; -ms-overflow-style: none; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    html::-webkit-scrollbar, body::-webkit-scrollbar, .category-items::-webkit-scrollbar { display: none; }
+    .category-items { scrollbar-width: none; -ms-overflow-style: none; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--white);
+      font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glow-bg { background: #0F0F0F; isolation: isolate; }
+    .glow-bg::before {
+      position: fixed;
+      z-index: -1;
+      inset: 0;
+      background:
+        radial-gradient(75% 55% at 88% -5%, rgba(234,179,8,.42), transparent 70%),
+        radial-gradient(60% 50% at -5% 38%, rgba(234,179,8,.26), transparent 70%),
+        radial-gradient(70% 50% at 105% 72%, rgba(234,179,8,.24), transparent 70%),
+        radial-gradient(85% 50% at 25% 108%, rgba(234,179,8,.36), transparent 70%);
+      content: "";
+      pointer-events: none;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); letter-spacing: -.025em; text-wrap: balance; }
+    p { text-wrap: pretty; }
+
+    .page-shell { width: min(1240px, calc(100% - 40px)); margin-inline: auto; }
+    header.page-shell#inicio { width: 100%; max-width: none; }
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 100vh;
+      min-height: 100svh;
+      place-items: center;
+      overflow: clip;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 58%, rgba(234,179,8,.09), transparent 38%),
+        linear-gradient(180deg, #111113 0%, #0F0F0F 100%);
+    }
+    .button:focus-visible, .social-links a:focus-visible, .hero-secondary:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+    .proposal-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+
+    .hero-particles {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background:
+        radial-gradient(circle at 16% 26%, rgba(255,211,91,.58) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 79% 23%, rgba(255,211,91,.42) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 87% 68%, rgba(255,211,91,.44) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 24% 76%, rgba(255,211,91,.34) 0 1px, transparent 1.8px),
+        radial-gradient(circle at 68% 84%, rgba(255,211,91,.38) 0 1px, transparent 1.8px);
+      opacity: .48;
+      pointer-events: none;
+      animation: particle-drift 16s ease-in-out infinite alternate;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      width: min(100% - 48px, 1120px);
+      justify-items: center;
+      margin: 0 auto;
+      padding: 100px 0 92px;
+      text-align: center;
+    }
+    .hero-copy { display: grid; width: 100%; justify-items: center; }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6.35vw, 6rem);
+      font-weight: 700;
+      letter-spacing: .012em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .hero-title-line { display: block; white-space: nowrap; }
+    .hero-title-line--gold {
+      margin-top: .06em;
+      background: linear-gradient(105deg, #b27b12 0%, #f6d56e 21%, #d89c13 43%, #fff0a8 51%, #d49a14 68%, #ffdf71 82%, #9a6d10 100%);
+      background-size: 240% 100%;
+      background-position: 100% 50%;
+      background-clip: text;
+      color: transparent;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-copy > p {
+      max-width: 58ch;
+      margin: 24px 0 30px;
+      color: rgba(255,255,255,.92);
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.7;
+      text-shadow: 0 1px 14px rgba(0,0,0,.55);
+    }
+    .hero-actions { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 14px; }
+    .hero .button {
+      min-width: 188px;
+      min-height: 50px;
+      justify-content: center;
+      border-radius: 2px;
+      font-size: 13px;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 26px rgba(234,179,8,.13);
+    }
+    .hero .button:hover { box-shadow: 0 10px 32px rgba(234,179,8,.3); }
+    .hero .button-outline {
+      border: 1px solid rgba(234,179,8,.72);
+      background: rgba(15,15,15,.24);
+      color: #f4c84a;
+      box-shadow: inset 0 0 0 1px rgba(234,179,8,.08);
+    }
+    .hero .button-outline:hover { background: rgba(234,179,8,.12); color: #ffe28a; }
+    .hero-art {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .hero-art::before {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 90% 35% at 50% 105%, rgba(255,160,20,.55) 0%, transparent 100%),
+        radial-gradient(ellipse 90% 30% at 50% -10%, rgba(234,179,8,.25) 0%, transparent 100%);
+      mix-blend-mode: screen;
+      content: "";
+    }
+    .hero-art::after {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 75% 75% at 50% 50%, transparent 45%, rgba(8,8,8,.5) 100%),
+        rgba(6,8,14,.12);
+      content: "";
+    }
+    .hero-art img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 80%; animation: hero-art-float 12s ease-in-out infinite alternate; }
+    .hero-discover {
+      position: absolute;
+      z-index: 3;
+      bottom: clamp(28px, 5vh, 48px);
+      left: 50%;
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      color: rgba(255,255,255,.56);
+      font-size: 10px;
+      letter-spacing: .2em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transform: translateX(-50%);
+      transition: color .2s ease;
+    }
+    .hero-discover:hover { color: var(--gold); }
+    .hero-discover svg { width: 14px; height: 14px; color: var(--gold); animation: discover-nudge 1.8s ease-in-out infinite; }
+    .hero-discover:focus-visible { outline: 2px solid var(--gold); outline-offset: 6px; }
+    @keyframes hero-letter-in {
+      from { opacity: 0; transform: translate3d(0, .62em, 0) rotateX(-24deg); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0); }
+    }
+    @keyframes hero-copy-in {
+      from { opacity: 0; transform: translate3d(0, 14px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+    @keyframes gold-sweep {
+      0%, 15% { background-position: 100% 50%; }
+      65%, 100% { background-position: 0% 50%; }
+    }
+    @keyframes particle-drift {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-5px, -9px, 0); }
+    }
+    @keyframes hero-art-float {
+      from { transform: scale(1) translate3d(0, 0, 0); }
+      to { transform: scale(1.035) translate3d(-.5%, -1%, 0); }
+    }
+    @keyframes discover-nudge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero.is-ready .hero-char { display: inline-block; animation: hero-letter-in .64s cubic-bezier(.16, 1, .3, 1) both; animation-delay: var(--char-delay); }
+      .hero.is-ready .hero-title-line--gold { animation: hero-copy-in .85s cubic-bezier(.16, 1, .3, 1) .6s both, gold-sweep 7s ease-in-out 1.5s infinite; }
+      .hero.is-ready .hero-description { animation: hero-copy-in .7s cubic-bezier(.16, 1, .3, 1) .8s both; }
+      .hero.is-ready .hero-actions { animation: hero-copy-in .7s cubic-bezier(.16, 1, .3, 1) 1s both; }
+    }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border: 1px solid rgba(234,179,8,.72);
+      border-radius: 8px;
+      background: var(--gold);
+      color: #171307;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .25s var(--ease), background .25s var(--ease), box-shadow .25s var(--ease);
+    }
+    .button:hover { transform: translateY(-2px); background: #f3c42f; box-shadow: 0 8px 20px rgba(0,0,0,.24); }
+    .button:active { transform: scale(.98); }
+    .button svg { width: 17px; height: 17px; }
+
+    /* ---------- Etiqueta de sección ---------- */
+    .eyebrow { display: inline-flex; align-items: center; gap: 12px; margin: 0; color: var(--gold); font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .eyebrow::before { width: 28px; height: 2px; background: var(--gold); content: ""; }
+
+    /* ---------- Catálogo ---------- */
+    .catalog { padding: 96px 0 100px; }
+    .catalog-heading { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: end; gap: 20px clamp(28px, 6vw, 88px); margin-bottom: 46px; text-align: left; }
+    .catalog-heading > div { display: grid; justify-items: start; gap: 18px; }
+    .catalog-heading h2 { font-size: clamp(36px, 5.2vw, 66px); font-weight: 700; letter-spacing: -.035em; line-height: 1.02; }
+    .catalog-heading > p { max-width: 44ch; margin: 0; padding-bottom: 6px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+    .category-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; counter-reset: cat; }
+    .category-row {
+      position: relative;
+      display: block;
+      padding: clamp(18px, 2.4vw, 30px);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012));
+      counter-increment: cat;
+      transition: border-color .35s var(--ease), background .35s var(--ease);
+    }
+    .category-row::before { position: absolute; top: -1px; left: clamp(18px, 2.4vw, 30px); width: 72px; height: 2px; background: var(--gold); content: ""; }
+    .category-row:hover { border-color: rgba(234,179,8,.3); background: linear-gradient(180deg, rgba(234,179,8,.05), rgba(255,255,255,.015)); }
+    .category-intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; padding: 0; }
+    .category-intro h3 { display: flex; align-items: baseline; gap: 14px; font-size: clamp(22px, 2.7vw, 32px); font-weight: 700; line-height: 1.1; letter-spacing: -.028em; }
+    .category-intro h3::before { color: var(--gold); font-size: 13px; font-weight: 700; letter-spacing: .14em; content: counter(cat, decimal-leading-zero); }
+    .category-link {
+      display: inline-flex;
+      min-height: 40px;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border: 1px solid rgba(234,179,8,.4);
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+    }
+    .category-link::after { color: var(--gold); content: "→"; transition: transform .3s var(--ease), color .25s var(--ease); }
+    .category-link:hover, .category-link:focus-visible { border-color: var(--gold); background: var(--gold); color: #171307; }
+    .category-link:hover::after, .category-link:focus-visible::after { color: #171307; transform: translateX(3px); }
+    .category-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .category-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; min-width: 0; scrollbar-width: none; -ms-overflow-style: none; }
+    .category-empty {
+      display: flex;
+      grid-column: 1 / -1;
+      min-height: 92px;
+      align-items: center;
+      gap: 18px;
+      padding: 22px 26px;
+      border: 1px solid rgba(234,179,8,.22);
+      border-radius: 16px;
+      background: linear-gradient(100deg, rgba(234,179,8,.09), rgba(255,255,255,.015) 70%);
+      color: rgba(255,255,255,.84);
+      font-size: 16px;
+      line-height: 1.5;
+      text-align: left;
+    }
+    .category-empty::before { flex: none; width: 11px; height: 11px; background: var(--gold); transform: rotate(45deg); content: ""; }
+    .proposal-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 18px;
+      background: #151515;
+      text-decoration: none;
+      transition: transform .35s var(--ease), border-color .3s var(--ease), background .3s var(--ease), box-shadow .35s var(--ease);
+    }
+    .proposal-card:hover { transform: translateY(-4px); border-color: rgba(234,179,8,.5); background: #1b1b1b; box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+    .proposal-image { position: relative; display: grid; overflow: hidden; aspect-ratio: 4 / 5; place-items: center; background: #202020; }
+    .photo-gradient { position: absolute; z-index: 2; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,.3)); pointer-events: none; }
+    .proposal-image::before { position: absolute; z-index: 3; inset: 0; border: 1px solid rgba(255,255,255,.06); content: ""; pointer-events: none; }
+    .product-photo {
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: saturate(1.04) contrast(1.02);
+      transition: transform .5s var(--ease), filter .4s var(--ease);
+    }
+    .proposal-card:hover .product-photo { transform: scale(1.05); filter: saturate(1.08) contrast(1.04); }
+    .proposal-body { display: flex; flex: 1; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 15px 16px; }
+    .proposal-body h4 { font-size: 16px; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; }
+    .proposal-link {
+      display: inline-flex;
+      width: 38px;
+      height: 38px;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 1px solid rgba(234,179,8,.45);
+      border-radius: 50%;
+      background: transparent;
+      font-size: 0;                         /* el texto "Consultar disponibilidad" queda solo para lectores de pantalla */
+      transition: border-color .25s var(--ease), background .25s var(--ease), color .25s var(--ease);
+    }
+    .proposal-link svg { width: 16px; height: 16px; flex: 0 0 auto; color: var(--gold); transition: transform .3s var(--ease), color .25s var(--ease); }
+    .proposal-card:hover .proposal-link, .proposal-card:focus-visible .proposal-link { border-color: var(--gold); background: var(--gold); }
+    .proposal-card:hover .proposal-link svg, .proposal-card:focus-visible .proposal-link svg { transform: translateX(2px); color: #171307; }
+
+    /* ---------- Cómo consultar ---------- */
+    .how-to-order { padding: 0 0 96px; }
+    .order-heading { max-width: 720px; margin-bottom: 36px; }
+    .order-heading .eyebrow { margin-bottom: 18px; }
+    .order-heading h2 { font-size: clamp(32px, 4.4vw, 54px); font-weight: 700; letter-spacing: -.032em; line-height: 1.05; }
+    .order-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .order-step { position: relative; min-height: 196px; padding: 26px 26px 28px; border: 1px solid rgba(255,255,255,.09); border-radius: 22px; background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); }
+    .order-step:not(:last-child)::after { position: absolute; top: 49px; right: -19px; width: 20px; height: 1px; background: linear-gradient(90deg, rgba(234,179,8,.85), transparent); content: ""; }
+    .order-number { display: block; width: auto; height: auto; border-radius: 0; background: none; color: transparent; font: 700 46px/1 var(--font-display); letter-spacing: -.04em; -webkit-text-stroke: 1px rgba(234,179,8,.85); }
+    .order-step h3 { margin-top: 20px; font-size: 22px; font-weight: 600; }
+    .order-step p { margin: 10px 0 0; color: rgba(255,255,255,.74); font-size: 15px; line-height: 1.6; }
+
+
+    .site-footer { padding: 48px 20px 32px; border-top: 1px solid rgba(255,255,255,.1); }
+    .footer-inner { max-width: 1024px; margin-inline: auto; }
+    .footer-main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+    .site-footer h2 { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.33; letter-spacing: -.01em; }
+    .footer-intro { margin: 8px 0 0; color: rgba(255,255,255,.6); font-size: 14px; }
+    .contact-form { display: grid; gap: 12px; margin-top: 20px; }
+    .field { width: 100%; line-height: 1.5; padding: 12px 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 14px; outline: none; background: rgba(255,255,255,.05); color: #fff; font: inherit; transition: border-color .2s, background .2s; }
+    .field::placeholder { color: rgba(255,255,255,.4); }
+    .field:focus { border-color: var(--gold); background: rgba(255,255,255,.08); }
+    .contact-form textarea { resize: vertical; }
+    .contact-submit { display: inline-flex; align-items: center; gap: 8px; justify-self: start; padding: 12px 24px; border: 1px solid rgba(255,235,150,.55); border-radius: 999px; background: linear-gradient(135deg, rgba(250,204,21,.95), rgba(202,138,4,.92)); color: #1a1400; font: inherit; font-weight: 600; line-height: 1.5; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 10px 34px -8px rgba(234,179,8,.5); transition: transform .16s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease); }
+    .contact-submit svg { width: 20px; height: 20px; flex: none; }
+    .contact-submit:hover { transform: translateY(-1px); border-color: rgba(255,245,200,.9); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 14px 44px -8px rgba(234,179,8,.7); }
+    .contact-submit:active { transform: scale(.97); }
+    .contact-details { display: grid; align-content: start; gap: 16px; color: rgba(255,255,255,.65); font-size: 14px; }
+    .contact-location { display: flex; align-items: flex-start; gap: 12px; margin: 0; }
+    .contact-location svg { width: 20px; height: 20px; flex: none; margin-top: 2px; color: var(--gold); }
+    .social-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .social-links a { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; background: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.03)); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 40px -12px rgba(0,0,0,.6); color: #fff; transition: transform .16s var(--ease), border-color .25s var(--ease); }
+    .social-links a:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.22); }
+    .social-links svg { width: 21px; height: 21px; }
+    .skip-link:focus-visible { top: 12px !important; }
+
+    .reveal { opacity: 1; transform: none; filter: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translate3d(0, 20px, 0); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+      .reveal.is-visible { opacity: 1; transform: none; }
+    }
+    @media (max-width: 820px) {
+      .hero-copy > p { max-width: 52ch; }
+      .catalog { padding: 72px 0; }
+      .catalog-heading { grid-template-columns: 1fr; }
+      .category-items { grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 12px; }
+      .order-steps { grid-template-columns: 1fr; }
+      .order-step { min-height: 0; }
+      .order-step:not(:last-child)::after { display: none; }
+      .footer-main { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    }
+    @media (max-width: 540px) {
+      .page-shell { width: min(100% - 24px, 1240px); }
+      .hero-content { width: calc(100% - 44px); padding: 92px 0 92px; }
+      .hero h1 { font-size: clamp(1.55rem, 7.2vw, 3rem); }
+      .hero-title-line--gold { font-size: clamp(1.2rem, 6.15vw, 3rem); }
+      .hero-copy > p { max-width: 42ch; margin: 21px 0 25px; font-size: 15px; }
+      .hero-actions { width: 100%; flex-direction: column; gap: 10px; }
+      .hero .button { width: min(100%, 300px); }
+      .hero-discover { bottom: 24px; }
+      .hero-discover svg { width: 12px; height: 12px; }
+      .catalog { padding: 64px 0; }
+      .catalog-heading { gap: 14px; margin-bottom: 28px; }
+      .catalog-heading h2 { font-size: clamp(34px, 10vw, 46px); line-height: 1.05; }
+      .category-list { gap: 14px; }
+      .category-row { padding: 16px 14px; border-radius: 20px; }
+      .category-row::before { left: 14px; }
+      .category-intro { margin-bottom: 16px; }
+      .category-intro h3 { gap: 10px; font-size: 20px; }
+      .category-link { min-height: 36px; padding: 6px 12px; font-size: 11px; }
+      .category-items { display: flex; overflow-x: auto; gap: 10px; padding: 1px 1px 6px; scroll-snap-type: x mandatory; scrollbar-width: none; scrollbar-color: transparent transparent; }
+      .category-items .proposal-card { flex: 0 0 170px; scroll-snap-align: start; }
+      .proposal-body { padding: 12px 10px 12px 12px; }
+      .proposal-body h4 { font-size: 15px; }
+      .proposal-link { width: 34px; height: 34px; }
+      .category-empty { min-height: 80px; width: 100%; padding: 18px; font-size: 15px; }
+      .order-steps { grid-template-columns: 1fr; }
+      .how-to-order { padding-bottom: 64px; }
+        .site-footer { padding: 48px 20px 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .hero.is-ready .hero-char, .hero.is-ready .hero-title-line--gold, .hero.is-ready .hero-description, .hero.is-ready .hero-actions,
+      .hero-particles, .hero-art img, .hero-discover svg { animation: none !important; }
+      .hero.is-ready .hero-char { display: inline-block; opacity: 1; transform: none; }
+      .hero.is-ready .hero-description, .hero.is-ready .hero-actions { opacity: 1; transform: none; }
+      .hero-title-line--gold { background-position: 50% 50%; }
+    }
+  </style>
+  <link rel="stylesheet" href="topnav.css">
+  <script src="topnav.js"></script>
+  <style>
+    /* El logo del hero baja para no chocar con el menu superior */
+    /* Con el logo del hero alcanza: se oculta la marca de texto del menú */
+  </style>
+<link rel="stylesheet" href="legal.css">
+<script src="legal.js" defer></script>
+</head>
+<body class="glow-bg">
+  <a href="#contenido" class="skip-link" style="position:absolute;left:12px;top:-60px;z-index:10;padding:10px 14px;border-radius:8px;background:#EAB308;color:#171307;font-weight:700;">Saltar al contenido</a>
+  <header class="page-shell" id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <figure class="hero-art">
+        <img src="/img/walppaper.webp" alt="Organizador mural con estante y ganchos impresos en 3D" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
+      </figure>
+      <div class="hero-particles" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <h1 id="hero-title" aria-label="Diseñamos en 3D. Creamos ideas. Fabricamos realidad.">
+            <span class="hero-title-line" aria-hidden="true">DISEÑAMOS EN 3D</span>
+            <span class="hero-title-line" aria-hidden="true">CREAMOS IDEAS</span>
+            <span class="hero-title-line hero-title-line--gold" aria-hidden="true">FABRICAMOS REALIDAD</span>
+          </h1>
+          <p class="hero-description">Transformamos ideas en piezas únicas mediante impresión 3D. Diseños personalizados, precisión y creatividad en cada proyecto.</p>
+          <div class="hero-actions">
+            <a class="button" href="#propuestas">
+              Explorar piezas
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a class="button button-outline" href="#contacto">
+              Solicitar diseño
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <a class="hero-discover" href="#propuestas">
+        Descubrir
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m6 13 6 6 6-6"/></svg>
+      </a>
+    </section>
+  </header>
+
+  <main id="contenido" class="page-shell">
+    
+
+    <section class="catalog" id="propuestas" aria-labelledby="catalog-title">
+      <div class="catalog-heading reveal">
+        <div>
+          <p class="eyebrow">Catálogo</p>
+          <h2 id="catalog-title">Nuestras piezas 3D</h2>
+        </div>
+        <p>Explorá algunas ideas de objetos impresos. Consultanos para saber qué modelos están disponibles.</p>
+      </div>
+
+      <div class="category-list">
+        <section class="category-row" aria-labelledby="category-gifts">
+          <div class="category-intro">
+            <h3 id="category-gifts">Regalos y souvenirs</h3>
+            <a class="category-link" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20regalos%20y%20souvenirs%20impresos%20en%203D." target="_blank" rel="noopener noreferrer">Consultar opciones</a>
+          </div>
+          <div class="category-items">
+            <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20las%20figuras%20geom%C3%A9tricas%20impresas%20en%203D." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/IMG_8586.webp" alt="Figuras planas con forma de estrella impresas en 3D" width="1512" height="2016" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Figuras en forma de estrella</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+            <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20las%20piezas%20circulares%20impresas%20en%203D." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/IMG_8587.webp" alt="Dos piezas circulares impresas en 3D con bordes y asas integradas" width="1512" height="2016" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Piezas circulares</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+            <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20adornos%20navide%C3%B1os%20impresos%20en%203D." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/img_nuevas%20%284%29.jpeg" alt="Adornos navideños redondos impresos en 3D con figuras decorativas en su interior" width="736" height="552" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Adornos navideños</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+                      <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20un%20estante%20ondulado%20para%20libros%20impreso%20en%203D." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/regalo-estante-ondulado.webp" alt="Estante ondulado azul impreso en 3D sosteniendo libros" width="639" height="960" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Estante ondulado</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+          </div>
+        </section>
+
+        <section class="category-row" aria-labelledby="category-home">
+          <div class="category-intro">
+            <h3 id="category-home">Hogar y decoración</h3>
+            <a class="category-link" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20objetos%20para%20el%20hogar%20y%20decoraci%C3%B3n%20impresos%20en%203D." target="_blank" rel="noopener noreferrer">Consultar opciones</a>
+          </div>
+          <div class="category-items">
+            <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20llaveros%20de%20letras%20impresos%20en%203D." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/img_nuevas%20%286%29.jpeg" alt="Llaveros de letras impresos en 3D en distintos colores" width="600" height="900" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Llaveros de letras</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+            <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20un%20organizador%20de%20escritorio%20impreso%20en%203D." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/img_nuevas%20%281%29.jpeg" alt="Organizador de escritorio impreso en 3D para cuadernos y útiles" width="735" height="897" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Organizador de escritorio</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+            <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20un%20organizador%20de%20escritorio%20para%20libretas." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/img_nuevas%20%289%29.jpeg" alt="Organizador de escritorio impreso en 3D para libretas y cuadernos" width="735" height="841" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Organizador para libretas</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+          </div>
+        </section>
+
+        <section class="category-row" aria-labelledby="category-education">
+          <div class="category-intro">
+            <h3 id="category-education">Educación y juegos</h3>
+            <a class="category-link" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20piezas%203D%20para%20educaci%C3%B3n%20y%20juegos." target="_blank" rel="noopener noreferrer">Consultar opciones</a>
+          </div>
+          <div class="category-items">
+            <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20un%20ta-te-ti%20impreso%20en%203D." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/img_nuevas%20%283%29.jpeg" alt="Juego de ta-te-ti impreso en 3D con fichas encastrables" width="736" height="736" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Ta-te-ti encastrable</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+                      <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20el%20perro%20de%20Minecraft%20impreso%20en%203D." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/juegos-perro-bloques.webp" alt="Perro de Minecraft impreso en 3D en color blanco con collar rojo" width="640" height="960" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Perro de Minecraft</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+          </div>
+        </section>
+
+        <section class="category-row" aria-labelledby="category-functional">
+          <div class="category-intro">
+            <h3 id="category-functional">Soluciones funcionales</h3>
+            <a class="category-link" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20soluciones%20funcionales%20impresas%20en%203D." target="_blank" rel="noopener noreferrer">Consultar opciones</a>
+          </div>
+          <div class="category-items">
+            <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20el%20soporte%20de%20auricular%20de%20pared%20impreso%20en%203D." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/IMG_8584.webp" alt="Soporte de auricular de pared impreso en 3D en color rojo" width="1512" height="2016" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Soporte de auricular de pared</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+            <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20el%20soporte%20para%20celular%20impreso%20en%203D." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/IMG_8585.webp" alt="Soporte para celular impreso en 3D con respaldo y apoyo frontal" width="1512" height="2016" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Soporte para celular</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+            <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20un%20organizador%20de%20pared%20con%20ganchos." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/img_nuevas%20%282%29.jpeg" alt="Organizador mural con repisa y ganchos impresos en 3D" width="736" height="552" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Repisa con ganchos</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+            <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20el%20adorno%20navide%C3%B1o%20impreso%20en%203D." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/img_nuevas%20%287%29.jpeg" alt="Adorno navideño verde impreso en 3D con forma de arbolito y una bola roja" width="736" height="981" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Adorno navideño</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+          </div>
+        </section>
+
+        <section class="category-row" aria-labelledby="category-business">
+          <div class="category-intro">
+            <h3 id="category-business">Productos para comercios</h3>
+            <a class="category-link" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20productos%203D%20para%20comercios." target="_blank" rel="noopener noreferrer">Consultar opciones</a>
+          </div>
+          <div class="category-items">
+            <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20el%20portal%C3%A1pices%20cafeter%C3%ADa%20impreso%20en%203D%20para%20comercios." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/comercio-portalapices-cafe.webp" alt="Portalápices con forma de cafetería impreso en 3D en marrón y crema" width="736" height="736" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Portalápices cafetería</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+            <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20el%20exhibidor%20giratorio%20de%20llaveros%20impreso%20en%203D." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/comercio-exhibidor-llaveros.webp" alt="Exhibidor giratorio blanco impreso en 3D con llaveros en forma de hoja" width="644" height="960" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Exhibidor de llaveros</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+            <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20un%20cartel%20con%20c%C3%B3digos%20QR%20impreso%20en%203D%20para%20mi%20comercio." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/comercio-cartel-dental.webp" alt="Cartel con forma de muela y códigos QR impreso en 3D para un consultorio" width="736" height="736" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Cartel con QR</h4><span class="proposal-link">Consultar disponibilidad <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+          </div>
+        </section>
+
+        <section class="category-row" aria-labelledby="category-custom">
+          <div class="category-intro">
+            <h3 id="category-custom">Producción personalizada</h3>
+            <a class="category-link" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20una%20producci%C3%B3n%203D%20personalizada." target="_blank" rel="noopener noreferrer">Consultar opciones</a>
+          </div>
+          <div class="category-items">
+            <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20una%20producci%C3%B3n%203D%20personalizada." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/IMG_8583.webp" alt="Pieza curva de diseño propio impresa en 3D, fotografiada en Tecnoteca" width="1512" height="2016" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Diseños a medida</h4><span class="proposal-link">Contanos tu idea <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+                      <a class="proposal-card" href="https://wa.me/5493498522444?text=Hola%2C%20quiero%20consultar%20por%20una%20maceta%20robot%20personalizada%20impresa%20en%203D." target="_blank" rel="noopener noreferrer">
+              <div class="proposal-image"><img class="product-photo" src="piezas_3d/personalizacion-maceta-robot.webp" alt="Maceta con forma de robot impresa en 3D con una suculenta" width="640" height="960" loading="lazy" decoding="async"><span class="photo-gradient" aria-hidden="true"></span></div>
+              <div class="proposal-body"><h4>Maceta robot personalizada</h4><span class="proposal-link">Contanos tu idea <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></span></div>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="how-to-order" aria-labelledby="order-title">
+      <div class="order-heading reveal">
+        <p class="eyebrow">Cómo consultar</p>
+        <h2 id="order-title">Elegí una idea y te contamos las opciones.</h2>
+      </div>
+      <div class="order-steps">
+        <article class="order-step reveal"><span class="order-number">01</span><h3>Explorá las piezas</h3><p>Elegí un modelo de las fotos del catálogo.</p></article>
+        <article class="order-step reveal"><span class="order-number">02</span><h3>Escribinos</h3><p>Consultá por el modelo, las opciones y la disponibilidad actual.</p></article>
+        <article class="order-step reveal"><span class="order-number">03</span><h3>Coordiná tu compra</h3><p>Confirmá los detalles directamente con el equipo de Tecnoteca.</p></article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer id="contacto" class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-main">
+        <section aria-labelledby="contact-title">
+          <h2 id="contact-title">Dejanos tu consulta</h2>
+          <p class="footer-intro">Te respondemos por WhatsApp.</p>
+          <form id="form" class="contact-form">
+            <input class="field" name="nombre" placeholder="Tu nombre" aria-label="Tu nombre" required autocomplete="name">
+            <input class="field" name="interes" placeholder="¿Qué pieza te interesa?" aria-label="Qué pieza te interesa" autocomplete="off">
+            <textarea class="field" name="mensaje" rows="3" placeholder="Tu consulta" aria-label="Tu consulta" required></textarea>
+            <button class="button contact-submit" type="submit">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+              Enviar consulta
+            </button>
+          </form>
+        </section>
+        <div class="contact-details">
+          <p class="contact-location">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+            <span>Complejo sociocultural “El Ferro”<br>San Justo, Santa Fe, Argentina</span>
+          </p>
+          <nav class="social-links" aria-label="Redes sociales">
+            <a href="https://www.instagram.com/tecnotecagcsj?stkn=MThia3E4M2NhM2tucw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Tecnoteca">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0Zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03Zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162ZM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4Zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439Z"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@ESSanJusto" target="_blank" rel="noopener noreferrer" aria-label="YouTube de la Escuela de Educación de San Justo">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814ZM9.545 15.568V8.432L15.818 12l-6.273 3.568Z"/></svg>
+            </a>
+            <a href="https://wa.me/5493498522444" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Tecnoteca">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "5493498522444";
+    const wa = message => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    document.getElementById("form").addEventListener("submit", event => {
+      event.preventDefault();
+      const formData = new FormData(event.currentTarget);
+      const name = formData.get("nombre");
+      const product = formData.get("interes");
+      const message = formData.get("mensaje");
+      const text = `Hola! Soy ${name}.${product ? ` Me interesa: ${product}.` : ""} ${message}`;
+      window.open(wa(text), "_blank", "noopener");
+    });
+
+    const skipLink = document.querySelector(".skip-link");
+    skipLink.addEventListener("focus", () => { skipLink.style.top = "12px"; });
+    skipLink.addEventListener("blur", () => { skipLink.style.top = "-60px"; });
+
+    document.querySelectorAll(".hero-title-line").forEach((line, lineIndex) => {
+      /* La línea dorada entra como un bloque: el degradado recortado al texto no se pinta si cada letra se anima por separado */
+      if (line.classList.contains("hero-title-line--gold")) return;
+      const characters = Array.from(line.textContent);
+      line.replaceChildren(...characters.map((character, characterIndex) => {
+        const span = document.createElement("span");
+        span.className = "hero-char";
+        span.textContent = character === " " ? "\u00a0" : character;
+        span.style.setProperty("--char-delay", `${lineIndex * 170 + characterIndex * 22}ms`);
+        return span;
+      }));
+    });
+    document.querySelector(".hero").classList.add("is-ready");
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0, rootMargin: '0px 0px -6% 0px' });
+      document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+
+    }
+  </script>
+</body>
+</html>

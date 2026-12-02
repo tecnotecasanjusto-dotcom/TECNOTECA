@@ -1,0 +1,59 @@
+/* =====================================================================
+   MENÚ SUPERIOR + TRANSICIÓN ENTRE PÁGINAS — Tecnoteca San Justo
+   Lo enlaza cada página junto a topnav.js (que arma el menú). Reemplaza a sidenav.css.
+   ===================================================================== */
+html,body{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
+
+/* ---------- Menú superior ---------- */
+.tt-nav{--g:#EAB308;--e:cubic-bezier(.23,1,.32,1);position:fixed;top:0;left:0;right:0;z-index:90;padding-top:env(safe-area-inset-top,0px);
+  background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.45) 60%,rgba(0,0,0,0) 100%);
+  transition:background .35s var(--e),box-shadow .35s var(--e)}
+.tt-nav.is-solid{background:rgba(15,15,15,.84);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);box-shadow:0 1px 0 rgba(234,179,8,.28),0 12px 30px -16px rgba(0,0,0,.8)}
+.tt-in{display:flex;align-items:center;justify-content:space-between;gap:28px;max-width:1500px;margin:0 auto;padding:16px max(18px,3vw)}
+.tt-brand{flex:none;display:inline-flex;align-items:baseline;font:500 clamp(1.15rem,1.8vw,1.5rem)/1 'DM Sans',system-ui,sans-serif;letter-spacing:.07em;color:#fff;text-decoration:none;white-space:nowrap}
+.tt-brand b{font-weight:500;color:var(--g)}
+.tt-links{display:flex;align-items:center;gap:clamp(18px,2.6vw,38px);margin:0;padding:0;list-style:none}
+.tt-links a{position:relative;display:block;padding:12px 2px;font:500 .78rem/1 'DM Sans',system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.82);text-decoration:none;white-space:nowrap;transition:color .2s}
+.tt-links a:hover,.tt-links a.on{color:#fff}
+.tt-links a::after{content:"";position:absolute;left:-6px;right:-6px;bottom:2px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--g) 25%,var(--g) 75%,transparent);box-shadow:0 0 12px rgba(234,179,8,.8);
+  transform:scaleX(0);opacity:0;transition:transform .4s var(--e),opacity .3s}
+.tt-links a.on::after{transform:scaleX(1);opacity:1}
+.tt-nav a:focus-visible{outline:2px solid var(--g);outline-offset:3px;border-radius:8px}
+@media (max-width:760px){
+  .tt-in{flex-wrap:wrap;gap:0;padding-top:12px;padding-bottom:0}
+  .tt-in nav{width:100%;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .tt-in nav::-webkit-scrollbar{display:none}
+  .tt-links{width:max-content;gap:24px;padding-right:32px}
+  .hx-in{padding-top:128px}
+}
+@media (prefers-reduced-motion:reduce){.tt-nav,.tt-links a::after{transition:none}}
+@media print{.tt-nav{display:none}}
+
+/* =====================================================================
+   TRANSICIÓN ENTRE PÁGINAS — círculo de luz dorada (la controla topnav.js)
+   Para cambiar el color de la luz, editá --tt-gold-rgb / --tt-light-rgb.
+   Para cambiar duraciones y curva, editá TT al inicio de topnav.js.
+   ===================================================================== */
+.tt-veil{
+  --tt-gold-rgb: 234, 179, 8;
+  --tt-light-rgb: 255, 240, 190;
+  --tt-dark: #0F0F0F;
+  position: fixed; inset: 0; z-index: 9999; overflow: hidden; pointer-events: auto;
+  contain: layout paint size;
+}
+.tt-circle{
+  position: absolute; border-radius: 50%; transform-origin: 50% 50%; will-change: transform; backface-visibility: hidden;
+  background:
+    radial-gradient(circle closest-side, rgba(250,204,21,.30) 0%, rgba(var(--tt-gold-rgb),.09) 22%, rgba(var(--tt-gold-rgb),0) 46%),
+    radial-gradient(circle closest-side, rgba(var(--tt-gold-rgb),0) 80%, rgba(var(--tt-gold-rgb),.45) 91%, rgba(var(--tt-light-rgb),.8) 96.5%, rgba(var(--tt-gold-rgb),0) 100%),
+    radial-gradient(circle closest-side, #1a1408 0%, var(--tt-dark) 55%, var(--tt-dark) 95%, rgba(15,15,15,0) 100%);
+}
+.tt-circle::after{
+  content: ""; position: absolute; inset: -7%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle closest-side, rgba(var(--tt-gold-rgb),0) 86%, rgba(var(--tt-gold-rgb),.26) 94%, rgba(var(--tt-gold-rgb),0) 100%);
+}
+/* Mientras la luz cubre la pantalla se pausan las animaciones de fondo: toda la potencia va a la transición */
+html.tt-leaving *,html.tt-leaving *::before,html.tt-leaving *::after{animation-play-state:paused!important}
+@media print{ .tt-veil{ display: none; } }
