@@ -1,0 +1,9 @@
+# Archivos temporales y de sistema
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+
+# Archivos fuente locales que no usa el sitio publicado
+*.HEIC
+

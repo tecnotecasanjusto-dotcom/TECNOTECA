@@ -240,7 +240,7 @@ if (new URLSearchParams(window.location.search).get('vista') !== 'principal') {
   <div class="mx-auto max-w-5xl">
     <div id="video" class="glass rounded-[28px] p-2 sm:p-3 cursor-pointer" role="button" tabindex="0" aria-label="Reproducir video de presentación">
       <div class="relative aspect-video rounded-[20px] overflow-hidden bg-gradient-to-br from-[#2a2208] via-[#15120a] to-[#0F0F0F]">
-        <video id="videoPlayer" class="absolute inset-0 h-full w-full object-cover" playsinline preload="metadata" src="/img_2/TECNOTECAC.mp4"></video>
+        <video id="videoPlayer" class="absolute inset-0 h-full w-full object-cover" playsinline preload="metadata" src="img_2/TECNOTECAC.mp4"></video>
         <div class="absolute inset-0 opacity-40" style="background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg,rgba(255,255,255,.05) 1px, transparent 1px); background-size: 36px 36px;"></div>
         <div class="absolute inset-0 flex items-center justify-center">
           <button id="playBtn" class="play glass rounded-full w-20 h-20 flex items-center justify-center text-gold text-2xl btn" aria-label="Play">
@@ -287,9 +287,9 @@ if (new URLSearchParams(window.location.search).get('vista') !== 'principal') {
     </div>
     <div class="activity-carousel" id="activityCarousel">
       <div class="activity-media" aria-label="Galería de imágenes de la actividad">
-        <img id="activityImageLeft" class="activity-photo activity-photo--left" src="/img_2/carusel-5.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
-        <img id="activityImage" class="activity-photo activity-photo--center" src="/img_2/carusel-1.webp" alt="Público participa de una actividad en la Tecnoteca" loading="lazy" decoding="async">
-        <img id="activityImageRight" class="activity-photo activity-photo--right" src="/img_2/carusel-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <img id="activityImageLeft" class="activity-photo activity-photo--left" src="img_2/carusel-5.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <img id="activityImage" class="activity-photo activity-photo--center" src="img_2/carusel-1.webp" alt="Público participa de una actividad en la Tecnoteca" loading="lazy" decoding="async">
+        <img id="activityImageRight" class="activity-photo activity-photo--right" src="img_2/carusel-2.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
       </div>
       <article class="activity-panel">
         <span class="activity-kicker" id="activityKicker">01 / Cursos &amp; Maker</span>
@@ -597,11 +597,11 @@ if (new URLSearchParams(window.location.search).get('vista') !== 'principal') {
 /* Carrusel de actividades */
 (()=>{
   const activities=[
-    {k:'',t:'Aprendé creando',d:'Explorá robótica, programación, electrónica e impresión 3D con proyectos prácticos que convierten tus ideas en realidad.',img:'/img_2/carusel-1.webp',alt:'Público participa de una actividad en la Tecnoteca',href:''},
-    {k:'',t:'Contá tus ideas',d:'Aprendé edición de video e imágenes, oratoria y creación de contenido para comunicar lo que imaginás.',img:'/img_2/carusel-2.webp',alt:'Una persona participa de una charla en la Tecnoteca',href:''},
-    {k:'',t:'Seguí aprendiendo',d:'Encontrá herramientas de marketing, inteligencia artificial y tecnología aplicada para todos.',img:'/img_2/carusel-3.webp',alt:'Participantes observan una presentación en la Tecnoteca',href:''},
-    {k:'',t:'Hacé escuchar\ntu voz',d:'Producimos programas, entrevistas y contenidos para conversar sobre educación y comunidad.',img:'/img_2/carusel-4.webp',alt:'Personas comparten una actividad comunitaria',href:''},
-    {k:'',t:'Jugá y descubrí',d:'Robótica e iniciación digital para que los más pequeños aprendan creando y experimentando.',img:'/img_2/carusel-5.webp',alt:'Participantes comparten una actividad educativa',href:''}
+    {k:'',t:'Aprendé creando',d:'Explorá robótica, programación, electrónica e impresión 3D con proyectos prácticos que convierten tus ideas en realidad.',img:'img_2/carusel-1.webp',alt:'Público participa de una actividad en la Tecnoteca',href:''},
+    {k:'',t:'Contá tus ideas',d:'Aprendé edición de video e imágenes, oratoria y creación de contenido para comunicar lo que imaginás.',img:'img_2/carusel-2.webp',alt:'Una persona participa de una charla en la Tecnoteca',href:''},
+    {k:'',t:'Seguí aprendiendo',d:'Encontrá herramientas de marketing, inteligencia artificial y tecnología aplicada para todos.',img:'img_2/carusel-3.webp',alt:'Participantes observan una presentación en la Tecnoteca',href:''},
+    {k:'',t:'Hacé escuchar\ntu voz',d:'Producimos programas, entrevistas y contenidos para conversar sobre educación y comunidad.',img:'img_2/carusel-4.webp',alt:'Personas comparten una actividad comunitaria',href:''},
+    {k:'',t:'Jugá y descubrí',d:'Robótica e iniciación digital para que los más pequeños aprendan creando y experimentando.',img:'img_2/carusel-5.webp',alt:'Participantes comparten una actividad educativa',href:''}
   ];
   const image=document.getElementById('activityImage'),leftImage=document.getElementById('activityImageLeft'),rightImage=document.getElementById('activityImageRight'),kicker=document.getElementById('activityKicker'),title=document.getElementById('activityTitle'),description=document.getElementById('activityDescription'),dots=document.getElementById('activityDots');
   if(!image||!leftImage||!rightImage||!kicker||!title||!description||!dots)return;
@@ -680,9 +680,9 @@ if (new URLSearchParams(window.location.search).get('vista') !== 'principal') {
 /* Hero principal: reutiliza el lenguaje visual de Multimedia con fotos propias del inicio */
 (()=>{
   const S=[
-    {t:'Aprender haciendo',s:'',d:'Un espacio abierto para crear, experimentar y compartir tecnología en comunidad.',img:'/img_2/preview.webp',alt:'Dos jóvenes muestran un proyecto realizado en la Tecnoteca'},
-    {t:'¿Qué es Tecnoteca?',s:'',d:'Un espacio de innovación, educativa y tecnológica, es un programa del área de educación de la ciudad de San Justo.',img:'/img_2/preview (1).webp',alt:'Estudiantes participan de una actividad tecnológica en la Tecnoteca'},
-    {t:'Crear y comunicar',s:'',d:'Ideas, herramientas y acompañamiento para convertir lo que imaginás en proyectos reales.',img:'/img_2/IMG_7526.webp',alt:'Participantes trabajan frente a una pantalla durante una actividad'}
+    {t:'Aprender haciendo',s:'',d:'Un espacio abierto para crear, experimentar y compartir tecnología en comunidad.',img:'img_2/preview.webp',alt:'Dos jóvenes muestran un proyecto realizado en la Tecnoteca'},
+    {t:'¿Qué es Tecnoteca?',s:'',d:'Un espacio de innovación, educativa y tecnológica, es un programa del área de educación de la ciudad de San Justo.',img:'img_2/preview%20(1).webp',alt:'Estudiantes participan de una actividad tecnológica en la Tecnoteca'},
+    {t:'Crear y comunicar',s:'',d:'Ideas, herramientas y acompañamiento para convertir lo que imaginás en proyectos reales.',img:'img_2/IMG_7526.webp',alt:'Participantes trabajan frente a una pantalla durante una actividad'}
   ];
   const $=id=>document.getElementById(id), hero=$('inicio'), stage=$('hxStage'), info=$('hxInfo'), rail=$('hxRail'), bgs=$('hxBgs');
   if(!hero||!stage||!info||!rail||!bgs)return;
@@ -725,12 +725,12 @@ if (new URLSearchParams(window.location.search).get('vista') !== 'principal') {
 /* Nuestros Aliados — editá esta lista: nombre y ruta del logo (ej: 'aliados/municipalidad.png') */
 (()=>{
 const ALIADOS=[
- {nombre:'Cyberbuy',logo:'/img_2/cyberbuy.png'},
- {nombre:'San Justo Educación',logo:'/img_2/rasti.png'},
- {nombre:'Rigran',logo:'/img_2/argentec.png'},
- {nombre:'Rigran',logo:'/img_2/sanjusto.png'},
- {nombre:'Rigran',logo:'/img_2/globant.png'},
-  {nombre:'Rigran',logo:'/img_2/educabot.png'},
+ {nombre:'Cyberbuy',logo:'img_2/cyberbuy.png'},
+ {nombre:'San Justo Educación',logo:'img_2/rasti.png'},
+ {nombre:'Rigran',logo:'img_2/argentec.png'},
+ {nombre:'Rigran',logo:'img_2/sanjusto.png'},
+ {nombre:'Rigran',logo:'img_2/globant.png'},
+  {nombre:'Rigran',logo:'img_2/educabot.png'},
 ];
 const track=document.getElementById('marq'); if(!track) return;
 const mk=(a,dup)=>{const li=document.createElement('li');li.className='marq-item'+(dup?' dup':'');
